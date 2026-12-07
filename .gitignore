@@ -1,0 +1,43 @@
+# === Bao mat & Secrets ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+*secret*
+*credential*
+
+# === File tam Office ===
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# === Media nang (Video test upload crAPI) ===
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# === Java / Spring Boot (Phase 2) ===
+target/
+build/
+*.log
+.idea/
+*.iml
+.vscode/
+
+# === Automation (Newman / Node / Python / ZAP) ===
+node_modules/
+__pycache__/
+.venv/
+venv/
+*.session
+*.session.*
+
+# === He dieu hanh ===
+.DS_Store
+Thumbs.db
