@@ -3,8 +3,8 @@
 Kho lưu trữ tập trung hồ sơ, tài liệu kiểm thử, bộ Postman/Automation và mã nguồn thuộc **Học kỳ Doanh nghiệp UTH – VNPT NET** (01/11/2026 – 06/03/2027).
 
 ## 1. Phạm vi & Lộ trình
-- **Luồng 1 (19/11 – 19/12/2026):** Triển khai lab OWASP crAPI local bằng Docker, khảo sát API Inventory, thiết kế & thực thi kiểm thử bảo mật (Authentication, Authorization, Input & Configuration), chạy OWASP ZAP và tổng hợp Findings.
-- **Luồng 2 (03/01 – 27/02/2027):** Phát triển Backend riêng (Spring Boot + MySQL — triển khai sau khi `GOV-06` được phê duyệt), kiểm thử bảo mật, remediation, tích hợp Newman/Jenkins CI/CD và bàn giao cuối kỳ.
+- **Luồng 1:** Triển khai lab OWASP crAPI local bằng Docker, khảo sát API Inventory, thiết kế & thực thi kiểm thử bảo mật (Authentication, Authorization, Input & Configuration), chạy OWASP ZAP và tổng hợp Findings.
+- **Luồng 2:** Phát triển Backend riêng (Spring Boot + MySQL — triển khai sau khi `GOV-06` được phê duyệt), kiểm thử bảo mật, remediation, tích hợp Newman/Jenkins CI/CD và bàn giao cuối kỳ.
 
 ## 2. Phân công thành viên (Nhóm N14)
 | Mã | Thành viên | Vai trò / Workstream | Thư mục làm việc chính |
