@@ -1,0 +1,26 @@
+name: Lint Postman JSON Collections
+
+on:
+  pull_request:
+    paths:
+      - '01_Phase1_OWASP_crAPI/04_Postman_Collection/**/*.json'
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON syntax & check secret leaks
+        run: |
+          set -e
+          for f in 01_Phase1_OWASP_crAPI/04_Postman_Collection/*.json; do
+            echo "Checking $f ..."
+            python3 -m json.tool "$f" > /dev/null
+            if grep -E "json_web_token_|TestPass123!" "$f"; then
+              echo "ERROR: Phat hien chuoi nhay cam/Vault trong $f"
+              exit 1
+            fi
+          done
+          echo "Tat ca file Postman JSON deu hop le va sach secret."

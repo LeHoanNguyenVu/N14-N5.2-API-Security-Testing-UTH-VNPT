@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="02_authorization - crAPI AuthZ Tests (M04)" tests="13" time="0.390">
+  <testsuite name="Nhóm Baseline / AUTHZ-BASE-01 - Get Own Profile" id="f8612642-db7f-4e97-9884-cdc0186c48c8" timestamp="2026-12-16T16:49:47.316Z" tests="2" failures="0" errors="0" time="0.088">
+    <testcase name="Kiem soat phan quyen (dieu chinh status ky vong theo tung TC)" time="0.088" classname="NhomBaselineAuthzBase01GetOwnProfile"/>
+    <testcase name="Thoi gian phan hoi duoi 3000ms" time="0.088" classname="NhomBaselineAuthzBase01GetOwnProfile"/>
+  </testsuite>
+  <testsuite name="Nhóm Baseline / AUTHZ-BASE-02 - Get Own Vehicle GPS" id="c22037f3-e0bc-42ef-b66b-db0f35505190" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.023"/>
+  <testsuite name="Nhóm Baseline / AUTHZ-BASE-03 - Get Own Orders" id="29e95582-4fd6-4eae-b5b2-935946110ce8" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.015"/>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-001a - BOLA User B Vehicle GPS" id="37c8ba1c-c3f3-495a-9018-c68903aaacd5" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.009"/>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-001b - BOLA User B Order Detail" id="321047e7-0b45-4ced-b51f-17d6282a9eed" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.057"/>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-002 - BOLA Update User B Video" id="f0d740ff-d846-4650-9b9d-03cdb6127dcc" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.008"/>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-003 - BOLA Return User B Order" id="ef66fa0b-418b-4a05-809a-279c0b42bb84" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.017"/>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-004a - BFLA Mechanic Requests" id="2b32fa91-1c66-492a-8abd-2ae2ec0ff855" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.014"/>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-004b - BFLA Convert Video Admin" id="0ff05821-2b42-4249-a730-b4c26a465e24" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.008"/>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-005a - Mass Assignment Role" id="c906fa90-3b69-410c-bee4-616d1010e190" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.102"/>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-005b - Mass Assignment Video Params" id="35a72371-d7c2-476d-a651-5f74218d4f07" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.026"/>
+  <testsuite name="Nhóm Unauthenticated &amp; Method-level / AUTHZ-007 - Access Orders Without Token" id="4fa77e3d-7dff-4bd0-9a66-efe3d6cc71ed" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.011"/>
+  <testsuite name="Nhóm Unauthenticated &amp; Method-level / AUTHZ-008 - Method Tampering DELETE Order" id="a9e7fce7-daa9-4508-9d75-f5377653faaf" timestamp="2026-12-16T16:49:47.316Z" tests="0" failures="0" errors="0" time="0.012"/>
+</testsuites>
