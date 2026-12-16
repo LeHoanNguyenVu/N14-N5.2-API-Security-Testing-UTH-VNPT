@@ -1,0 +1,31 @@
+N5.2 PROJECT DOCUMENTATION KIT
+================================
+Mục đích: bộ tài liệu vận hành theo phân công TL + M01–M06.
+Môi trường chính: OWASP crAPI local/lab.
+Backend riêng: CHỈ triển khai nếu TL phê duyệt bằng decision record.
+Jira: project/Epic/Task đã tồn tại; KHÔNG import lại issue. Dùng workbook Jira_Task_Mapping_and_Review.xlsx để gắn Jira Key hiện hữu.
+
+DÙNG VỚI GOOGLE SHEETS
+- Các file .xlsx là workbook tương thích Google Sheets: tải lên Google Drive → Open with Google Sheets.
+- Sau khi mở, kiểm tra lại dropdown/data validation và công thức; một số định dạng Excel có thể được Google Sheets chuyển đổi.
+- Có thể import CSV qua File → Import → Upload; CSV dùng làm mẫu dữ liệu, không phải Jira issue import.
+- Không đưa credentials, token, API key hoặc PII vào sheet.
+
+CẤU TRÚC
+00_Project_Governance: charter, WBS/RACI, risk, daily/weekly reports, finding log, meeting minutes.
+01_TL_Project_Manager: hướng dẫn vai trò TL.
+02_M01_Lab_Backend_Support: setup crAPI, environment, health check, troubleshooting.
+03_M02_Security_Analyst: API inventory, role matrix, threat model, OWASP mapping.
+04_M03_Authentication: test suite auth, execution, test data.
+05_M04_Authorization: BOLA/IDOR/BFLA test suite.
+06_M05_Input_Configuration: input validation, rate limit, error handling, config.
+07_M06_QA_Automation: test standard, coverage, automation backlog, Postman/Newman/ZAP guide.
+08_Jira_Management: mapping issue hiện hữu, JQL, dashboard, weekly review.
+09_Shared_Evidence_and_Findings: evidence handling.
+10_Final_Handover: final report and handover.
+
+QUY ƯỚC
+- Dòng có chữ EX/Example là ví dụ minh họa, phải thay bằng dữ liệu đã xác minh.
+- Không tự điền endpoint crAPI từ trí nhớ; lấy từ instance thực tế.
+- Trạng thái mặc định là Draft/Not Run/To Do; không phải kết quả test.
+- Chốt lịch chính thức với TL/đơn vị hướng dẫn; timeline 18 tuần là baseline tham chiếu.

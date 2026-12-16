@@ -1,0 +1,376 @@
+{
+  "info": {
+    "name": "02_authorization - crAPI AuthZ Tests (M04)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Nhóm Baseline",
+      "item": [
+        {
+          "name": "AUTHZ-BASE-01 - Get Own Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/user/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "user",
+                "dashboard"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// [MAU ASSERTION CHUAN QA-03 - M04 Authorization]",
+                  "pm.test('Kiem soat phan quyen (dieu chinh status ky vong theo tung TC)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 401, 403, 404]);",
+                  "});",
+                  "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTHZ-BASE-02 - Get Own Vehicle GPS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/vehicle/{{userA_vehicleId}}/location",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "vehicle",
+                "{{userA_vehicleId}}",
+                "location"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-BASE-03 - Get Own Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/shop/orders/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "shop",
+                "orders",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Nhóm BOLA / IDOR",
+      "item": [
+        {
+          "name": "AUTHZ-001a - BOLA User B Vehicle GPS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/vehicle/{{userB_vehicleId}}/location",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "vehicle",
+                "{{userB_vehicleId}}",
+                "location"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-001b - BOLA User B Order Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/shop/orders/{{userB_orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "shop",
+                "orders",
+                "{{userB_orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-002 - BOLA Update User B Video",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"videoName\": \"hacked_by_userA\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/user/videos/{{userB_videoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "user",
+                "videos",
+                "{{userB_videoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-003 - BOLA Return User B Order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/shop/orders/return_order?order_id={{userB_orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "shop",
+                "orders",
+                "return_order"
+              ],
+              "query": [
+                {
+                  "key": "order_id",
+                  "value": "{{userB_orderId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Nhóm BFLA & Privilege Escalation",
+      "item": [
+        {
+          "name": "AUTHZ-004a - BFLA Mechanic Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/mechanic/service_requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "mechanic",
+                "service_requests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-004b - BFLA Convert Video Admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/user/videos/convert_video?video_id={{userB_videoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "user",
+                "videos",
+                "convert_video"
+              ],
+              "query": [
+                {
+                  "key": "video_id",
+                  "value": "{{userB_videoId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-005a - Mass Assignment Role",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Admin Test\", \"email\": \"admin_esc_{{$randomInt}}@example.com\", \"number\": \"666777{{$randomInt}}\", \"password\": \"{{userA_password}}\", \"role\": \"ROLE_ADMIN\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-005b - Mass Assignment Video Params",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userB_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"videoName\": \"test_video\", \"conversion_params\": \"-v codec\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/user/videos/{{userB_videoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "user",
+                "videos",
+                "{{userB_videoId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Nhóm Unauthenticated & Method-level",
+      "item": [
+        {
+          "name": "AUTHZ-007 - Access Orders Without Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/shop/orders/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "shop",
+                "orders",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-008 - Method Tampering DELETE Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/shop/orders/{{userB_orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "shop",
+                "orders",
+                "{{userB_orderId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

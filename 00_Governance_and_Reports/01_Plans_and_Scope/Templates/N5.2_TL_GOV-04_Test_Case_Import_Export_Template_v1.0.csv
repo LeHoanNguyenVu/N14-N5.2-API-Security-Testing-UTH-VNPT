@@ -1,0 +1,2 @@
+﻿TC ID,Feature,Test Case,Precondition/Test Data,Steps,Expected Result,Priority,Owner,Status,Evidence Link
+AUTH-EX-001,Authentication,Example only,Synthetic account,1. Execute approved flow,Expected behavior from verified contract,P1,M03,Draft,
