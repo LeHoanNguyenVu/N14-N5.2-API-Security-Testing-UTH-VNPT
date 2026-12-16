@@ -1,0 +1,2 @@
+﻿Finding ID,Title,Category,Affected API,Severity,Steps,Expected,Actual/Impact,Evidence Link,Recommendation,Owner,Status
+FND-EX-001,Example only – replace after validation,Authorization,Verified endpoint only,Medium,Reproduce with synthetic users,Access denied,Record actual observation,,Enforce object-level authorization,M04,Draft
