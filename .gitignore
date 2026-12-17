@@ -41,3 +41,10 @@ venv/
 # === He dieu hanh ===
 .DS_Store
 Thumbs.db
+# === Newman runtime environment tam ===
+*.tmp.json
+.runtime_env.json
+
+# === Newman runtime environment tam ===
+*.tmp.json
+.runtime_env.json

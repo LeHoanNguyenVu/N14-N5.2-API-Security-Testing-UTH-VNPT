@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="00_setup - crAPI Setup &amp; Auth Flow" tests="10" time="0.725">
+  <testsuite name="Signup User A" id="9f56dbe5-4cc9-45e9-86d0-91a1a5fcbe79" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.148"/>
+  <testsuite name="Signup User B" id="79fa80bc-034c-4ab2-9c99-3d2361d99291" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.028"/>
+  <testsuite name="Login User A" id="9a831bc7-1151-4360-aa79-f3da3308597d" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.111"/>
+  <testsuite name="Login User B" id="bb214767-b2cf-48e1-bf93-6f36b8cc6e58" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.100"/>
+  <testsuite name="Add Vehicle User A" id="73838f33-8e92-415d-9e17-5cb946c0145c" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.032"/>
+  <testsuite name="Add Vehicle User B" id="4b4a40d8-063e-4d8e-b44f-77b491c6a63e" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.025"/>
+  <testsuite name="Get Vehicles User A" id="e41613bb-bc77-4638-90c6-feb52c051602" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.056"/>
+  <testsuite name="Get Vehicles User B" id="09eecf91-8e34-4bfb-97a8-9093d06e3c8d" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.030"/>
+  <testsuite name="Create Order User B" id="ccedd1e7-6aba-4bd8-924a-44569cf6501e" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.143"/>
+  <testsuite name="Upload Video User B" id="1df07164-bfcd-400a-b223-dc3f06eef92f" timestamp="2026-12-16T16:49:33.831Z" tests="0" failures="0" errors="0" time="0.052"/>
+</testsuites>

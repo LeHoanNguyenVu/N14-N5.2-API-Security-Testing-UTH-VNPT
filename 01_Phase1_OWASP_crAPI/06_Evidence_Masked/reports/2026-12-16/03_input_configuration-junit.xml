@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="03_input_configuration - crAPI Input &amp; Config Tests (M05)" tests="10" time="0.276">
+  <testsuite name="Nhóm 1: Input Validation &amp; Boundary / INP-001 - Negative Order Quantity" id="c7e37407-f70b-4c14-8d9c-121649d973e7" timestamp="2026-12-16T16:49:51.930Z" tests="2" failures="0" errors="0" time="0.083">
+    <testcase name="API khong tra ve loi 500 khi nhan input bat thuong" time="0.083" classname="Nhom1InputValidationAmpBoundaryInp001NegativeOrderQuantity"/>
+    <testcase name="Khong lo traceback trong response" time="0.083" classname="Nhom1InputValidationAmpBoundaryInp001NegativeOrderQuantity"/>
+  </testsuite>
+  <testsuite name="Nhóm 1: Input Validation &amp; Boundary / INP-002 - Invalid Data Type Order" id="9a74e79c-810d-47b4-abaa-4235ab1af8ff" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.013"/>
+  <testsuite name="Nhóm 1: Input Validation &amp; Boundary / INP-003 - NoSQL Operator in Coupon" id="c69fc375-1456-4430-9c15-68211a0a2d8b" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.020"/>
+  <testsuite name="Nhóm 1: Input Validation &amp; Boundary / INP-004 - SQL Syntax in Login Email" id="79d9c235-42a6-4dcf-a692-5515284093bb" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.011"/>
+  <testsuite name="Nhóm 1: Input Validation &amp; Boundary / INP-005 - Script Tag in Community Post" id="31eb8283-5e29-4cb7-ba9f-c92b33ef625f" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.017"/>
+  <testsuite name="Nhóm 1: Input Validation &amp; Boundary / INP-006 - Internal URL in Mechanic API" id="4462b9dc-5f66-4cbe-9839-97303598be24" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.014"/>
+  <testsuite name="Nhóm 2: Security Configuration / CFG-001 - Malformed JSON Verbose Error" id="49aa0a1e-f737-4e15-a599-6e9d9066cbc8" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.009"/>
+  <testsuite name="Nhóm 2: Security Configuration / CFG-002 - CORS Policy Check" id="f3001654-7d92-46b8-82dc-a33c4f27eb6c" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.008"/>
+  <testsuite name="Nhóm 2: Security Configuration / CFG-003 - Actuator Health Exposure" id="1ceb453e-0ced-4dda-a45f-d90fd47cec1d" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.010"/>
+  <testsuite name="Nhóm 2: Security Configuration / CFG-004 - Login Rate Limit Check" id="73470a33-9afa-4d2c-b1bc-03bdef5a71cb" timestamp="2026-12-16T16:49:51.930Z" tests="0" failures="0" errors="0" time="0.091"/>
+</testsuites>
