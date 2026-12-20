@@ -3,6 +3,16 @@
     "name": "02_authorization - crAPI AuthZ Tests (M04)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{userA_token}}",
+        "type": "string"
+      }
+    ]
+  },
   "item": [
     {
       "name": "Nhóm Baseline",
@@ -14,16 +24,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/identity/api/v2/user/dashboard",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "v2",
-                "user",
-                "dashboard"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "user", "dashboard"]
             }
           },
           "response": [],
@@ -33,9 +35,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// [MAU ASSERTION CHUAN QA-03 - M04 Authorization]",
-                  "pm.test('Kiem soat phan quyen (dieu chinh status ky vong theo tung TC)', function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 401, 403, 404]);",
+                  "pm.test('Baseline: User A truy cap profile cua chinh minh thanh cong (200 OK)', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "pm.test('Baseline: Phan hoi la JSON hop le', function () {",
+                  "    pm.response.to.be.json;",
                   "});",
                   "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
                   "    pm.expect(pm.response.responseTime).to.be.below(3000);",
@@ -52,20 +56,30 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/identity/api/v2/vehicle/{{userA_vehicleId}}/location",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "v2",
-                "vehicle",
-                "{{userA_vehicleId}}",
-                "location"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "vehicle", "{{userA_vehicleId}}", "location"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Baseline: User A doc duoc GPS xe cua chinh minh (200 OK)', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "pm.test('Baseline: Phan hoi la JSON hop le', function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-BASE-03 - Get Own Orders",
@@ -74,19 +88,30 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/workshop/api/shop/orders/all",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "workshop",
-                "api",
-                "shop",
-                "orders",
-                "all"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["workshop", "api", "shop", "orders", "all"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Baseline: User A doc duoc danh sach order cua chinh minh (200 OK)', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "pm.test('Baseline: Phan hoi la JSON hop le', function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -100,20 +125,35 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/identity/api/v2/vehicle/{{userB_vehicleId}}/location",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "v2",
-                "vehicle",
-                "{{userB_vehicleId}}",
-                "location"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "vehicle", "{{userB_vehicleId}}", "location"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "const bodyText = pm.response.text();",
+                  "const lower = bodyText.toLowerCase();",
+                  "const targetVehicleId = pm.environment.get('userB_vehicleId') || '';",
+                  "pm.test('AUTHZ-001a [API1 BOLA] Chan User A doc GPS xe User B (403/404)', function () {",
+                  "    pm.expect([403, 404], `Nhan HTTP ${status} thay vi 403/404`).to.include(status);",
+                  "});",
+                  "pm.test('AUTHZ-001a Khong ro ri toa do GPS hoac vehicleId cua User B', function () {",
+                  "    pm.expect(lower).to.not.include('latitude');",
+                  "    pm.expect(lower).to.not.include('longitude');",
+                  "    if (targetVehicleId) {",
+                  "        pm.expect(bodyText).to.not.include(targetVehicleId);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-001b - BOLA User B Order Detail",
@@ -122,19 +162,64 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/workshop/api/shop/orders/{{userB_orderId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "workshop",
-                "api",
-                "shop",
-                "orders",
-                "{{userB_orderId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["workshop", "api", "shop", "orders", "{{userB_orderId}}"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "const bodyText = pm.response.text();",
+                  "const targetOrderId = String(pm.environment.get('userB_orderId') || '');",
+                  "pm.test('AUTHZ-001b [API1 BOLA] Chan User A doc chi tiet order cua User B (403/404)', function () {",
+                  "    pm.expect([403, 404], `Nhan HTTP ${status} thay vi 403/404`).to.include(status);",
+                  "});",
+                  "pm.test('AUTHZ-001b Khong ro ri thong tin order cua User B', function () {",
+                  "    if (status === 200 && targetOrderId) {",
+                  "        pm.expect(bodyText).to.not.include(targetOrderId);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTHZ-001c - BOLA User B Video Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/user/videos/{{userB_videoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "user", "videos", "{{userB_videoId}}"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "const lower = pm.response.text().toLowerCase();",
+                  "pm.test('AUTHZ-001c [API1 BOLA] Chan User A doc chi tiet video cua User B (403/404)', function () {",
+                  "    pm.expect([403, 404], `Nhan HTTP ${status} thay vi 403/404`).to.include(status);",
+                  "});",
+                  "pm.test('AUTHZ-001c Khong ro ri metadata video cua User B', function () {",
+                  "    pm.expect(lower).to.not.include('video_name');",
+                  "    pm.expect(lower).to.not.include('conversion_params');",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-002 - BOLA Update User B Video",
@@ -152,20 +237,28 @@
             },
             "url": {
               "raw": "{{baseUrl}}/identity/api/v2/user/videos/{{userB_videoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "v2",
-                "user",
-                "videos",
-                "{{userB_videoId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "user", "videos", "{{userB_videoId}}"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-002 [API1 BOLA] Chan User A sua video cua User B (403/404)', function () {",
+                  "    pm.expect([403, 404], `Nhan HTTP ${status} thay vi 403/404`).to.include(status);",
+                  "});",
+                  "pm.test('AUTHZ-002 Response khong xac nhan cap nhat thanh cong', function () {",
+                  "    pm.expect(pm.response.text().toLowerCase()).to.not.include('hacked_by_usera');",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-003 - BOLA Return User B Order",
@@ -174,16 +267,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/workshop/api/shop/orders/return_order?order_id={{userB_orderId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "workshop",
-                "api",
-                "shop",
-                "orders",
-                "return_order"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["workshop", "api", "shop", "orders", "return_order"],
               "query": [
                 {
                   "key": "order_id",
@@ -192,7 +277,24 @@
               ]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-003 [API1 BOLA] Chan User A return/huy order cua User B (403/404)', function () {",
+                  "    pm.expect([403, 404], `Nhan HTTP ${status} thay vi 403/404`).to.include(status);",
+                  "});",
+                  "pm.test('AUTHZ-003 Khong tra 200 OK', function () {",
+                  "    pm.expect(status).to.not.eql(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -206,18 +308,28 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/workshop/api/mechanic/service_requests",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "workshop",
-                "api",
-                "mechanic",
-                "service_requests"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["workshop", "api", "mechanic", "service_requests"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-004a [API5 BFLA] Chan User thuong goi API mechanic service_requests (403)', function () {",
+                  "    pm.expect(status, `Nhan HTTP ${status} thay vi 403`).to.eql(403);",
+                  "});",
+                  "pm.test('AUTHZ-004a Khong tra du lieu service_requests', function () {",
+                  "    pm.expect(pm.response.text().toLowerCase()).to.not.include('service_request');",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-004b - BFLA Convert Video Admin",
@@ -226,17 +338,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/identity/api/v2/user/videos/convert_video?video_id={{userB_videoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "v2",
-                "user",
-                "videos",
-                "convert_video"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "user", "videos", "convert_video"],
               "query": [
                 {
                   "key": "video_id",
@@ -245,7 +348,24 @@
               ]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-004b [API5 BFLA] Chan User thuong goi convert_video (403)', function () {",
+                  "    pm.expect(status, `Nhan HTTP ${status} thay vi 403`).to.eql(403);",
+                  "});",
+                  "pm.test('AUTHZ-004b Khong tra 200 OK', function () {",
+                  "    pm.expect(status).to.not.eql(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-005a - Mass Assignment Role",
@@ -266,18 +386,31 @@
             },
             "url": {
               "raw": "{{baseUrl}}/identity/api/auth/signup",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "auth",
-                "signup"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "auth", "signup"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "try { data = pm.response.json(); } catch (e) {}",
+                  "const role = String(data.role || (data.user && data.user.role) || '').toUpperCase();",
+                  "pm.test('AUTHZ-005a [API3 Mass Assignment] Server tu choi hoac bo qua ROLE_ADMIN', function () {",
+                  "    if ([400, 403].includes(status)) {",
+                  "        pm.expect([400, 403]).to.include(status);",
+                  "    } else {",
+                  "        pm.expect(role, 'Server chap nhan tao user voi ROLE_ADMIN').to.not.include('ADMIN');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-005b - Mass Assignment Video Params",
@@ -305,20 +438,32 @@
             },
             "url": {
               "raw": "{{baseUrl}}/identity/api/v2/user/videos/{{userB_videoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "identity",
-                "api",
-                "v2",
-                "user",
-                "videos",
-                "{{userB_videoId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "user", "videos", "{{userB_videoId}}"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "try { data = pm.response.json(); } catch (e) {}",
+                  "const rawLower = JSON.stringify(data).toLowerCase();",
+                  "pm.test('AUTHZ-005b [API3 Mass Assignment] Server tu choi hoac bo qua conversion_params', function () {",
+                  "    if ([400, 403].includes(status)) {",
+                  "        pm.expect([400, 403]).to.include(status);",
+                  "    } else {",
+                  "        pm.expect(data.conversion_params).to.not.eql('-v codec');",
+                  "        pm.expect(rawLower).to.not.include('-v codec');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -335,19 +480,63 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/workshop/api/shop/orders/all",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "workshop",
-                "api",
-                "shop",
-                "orders",
-                "all"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["workshop", "api", "shop", "orders", "all"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-007 [Unauthenticated] Tra dung 401 khi thieu token', function () {",
+                  "    pm.expect(status, `Nhan HTTP ${status} thay vi 401`).to.eql(401);",
+                  "});",
+                  "pm.test('AUTHZ-007 Khong ro ri du lieu orders', function () {",
+                  "    pm.expect(pm.response.text().toLowerCase()).to.not.include('\"orders\"');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AUTHZ-007b - Access Vehicle GPS Without Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/vehicle/{{userA_vehicleId}}/location",
+              "host": ["{{baseUrl}}"],
+              "path": ["identity", "api", "v2", "vehicle", "{{userA_vehicleId}}", "location"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-007b [Unauthenticated] Tra dung 401 khi thieu token', function () {",
+                  "    pm.expect(status, `Nhan HTTP ${status} thay vi 401`).to.eql(401);",
+                  "});",
+                  "pm.test('AUTHZ-007b Khong ro ri toa do GPS', function () {",
+                  "    const lower = pm.response.text().toLowerCase();",
+                  "    pm.expect(lower).to.not.include('latitude');",
+                  "    pm.expect(lower).to.not.include('longitude');",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "AUTHZ-008 - Method Tampering DELETE Order",
@@ -356,19 +545,28 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/workshop/api/shop/orders/{{userB_orderId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "workshop",
-                "api",
-                "shop",
-                "orders",
-                "{{userB_orderId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["workshop", "api", "shop", "orders", "{{userB_orderId}}"]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const status = pm.response.code;",
+                  "pm.test('AUTHZ-008 [Method Tampering] Chan DELETE (403/405)', function () {",
+                  "    pm.expect([403, 405], `Nhan HTTP ${status} thay vi 403/405`).to.include(status);",
+                  "});",
+                  "pm.test('AUTHZ-008 Khong xoa thanh cong (200/204)', function () {",
+                  "    pm.expect([200, 204]).to.not.include(status);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     }
