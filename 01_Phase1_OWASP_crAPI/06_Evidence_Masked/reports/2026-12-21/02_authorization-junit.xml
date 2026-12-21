@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="02_authorization - crAPI AuthZ Tests (M04)" tests="15" time="1.041">
+  <testsuite name="Nhóm Baseline / AUTHZ-BASE-01 - Get Own Profile" id="7c3f91ca-af7d-443c-a135-6f3a1f6a9f73" timestamp="2026-12-20T18:12:26.563Z" tests="3" failures="0" errors="0" time="0.212">
+    <testcase name="Baseline: User A truy cap profile cua chinh minh thanh cong (200 OK)" time="0.212" classname="NhomBaselineAuthzBase01GetOwnProfile"/>
+    <testcase name="Baseline: Phan hoi la JSON hop le" time="0.212" classname="NhomBaselineAuthzBase01GetOwnProfile"/>
+    <testcase name="Thoi gian phan hoi duoi 3000ms" time="0.212" classname="NhomBaselineAuthzBase01GetOwnProfile"/>
+  </testsuite>
+  <testsuite name="Nhóm Baseline / AUTHZ-BASE-02 - Get Own Vehicle GPS" id="3112d92b-da8b-4623-97d2-a1a8a7365766" timestamp="2026-12-20T18:12:26.563Z" tests="3" failures="2" errors="0" time="0.012">
+    <testcase name="Baseline: User A doc duoc GPS xe cua chinh minh (200 OK)" time="0.012" classname="NhomBaselineAuthzBase02GetOwnVehicleGps">
+      <failure type="AssertionFailure" message="expected 401 to deeply equal 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm Baseline / AUTHZ-BASE-02 - Get Own Vehicle GPS.]]>
+        <![CDATA[Test description: Baseline: User A doc duoc GPS xe cua chinh minh (200 OK).]]>
+        <![CDATA[Error message: expected 401 to deeply equal 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 401 to deeply equal 200
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="Baseline: Phan hoi la JSON hop le" time="0.012" classname="NhomBaselineAuthzBase02GetOwnVehicleGps">
+      <failure type="AssertionFailure" message="expected response body to be a valid json but got error Unexpected token 'C' at 1:1">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm Baseline / AUTHZ-BASE-02 - Get Own Vehicle GPS.]]>
+        <![CDATA[Test description: Baseline: Phan hoi la JSON hop le.]]>
+        <![CDATA[Error message: expected response body to be a valid json but got error Unexpected token 'C' at 1:1.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response body to be a valid json but got error Unexpected token 'C' at 1:1
+   at Object.eval sandbox-script.js:2:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="Thoi gian phan hoi duoi 3000ms" time="0.012" classname="NhomBaselineAuthzBase02GetOwnVehicleGps"/>
+  </testsuite>
+  <testsuite name="Nhóm Baseline / AUTHZ-BASE-03 - Get Own Orders" id="5adc61c2-3ecf-4490-95ca-2f94b773661a" timestamp="2026-12-20T18:12:26.563Z" tests="3" failures="0" errors="0" time="0.048">
+    <testcase name="Baseline: User A doc duoc danh sach order cua chinh minh (200 OK)" time="0.048" classname="NhomBaselineAuthzBase03GetOwnOrders"/>
+    <testcase name="Baseline: Phan hoi la JSON hop le" time="0.048" classname="NhomBaselineAuthzBase03GetOwnOrders"/>
+    <testcase name="Thoi gian phan hoi duoi 3000ms" time="0.048" classname="NhomBaselineAuthzBase03GetOwnOrders"/>
+  </testsuite>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-001a - BOLA User B Vehicle GPS" id="71ff4d81-583e-4422-9b18-bad57e4ebeeb" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="1" errors="0" time="0.009">
+    <testcase name="AUTHZ-001a [API1 BOLA] Chan User A doc GPS xe User B (403/404)" time="0.009" classname="NhomBolaIdorAuthz001ABolaUserBVehicleGps">
+      <failure type="AssertionFailure" message="Nhan HTTP 401 thay vi 403/404: expected [ 403, 404 ] to include 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm BOLA / IDOR / AUTHZ-001a - BOLA User B Vehicle GPS.]]>
+        <![CDATA[Test description: AUTHZ-001a [API1 BOLA] Chan User A doc GPS xe User B (403/404).]]>
+        <![CDATA[Error message: Nhan HTTP 401 thay vi 403/404: expected [ 403, 404 ] to include 401.]]>
+        <![CDATA[Stacktrace: AssertionError: Nhan HTTP 401 thay vi 403/404: expected [ 403, 404 ] to include 401
+   at Object.eval sandbox-script.js:1:4).]]>
+      </failure>
+    </testcase>
+    <testcase name="AUTHZ-001a Khong ro ri toa do GPS hoac vehicleId cua User B" time="0.009" classname="NhomBolaIdorAuthz001ABolaUserBVehicleGps"/>
+  </testsuite>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-001b - BOLA User B Order Detail" id="f612e0f4-96d7-4843-b5d6-b7e8d1ee363f" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="2" errors="0" time="0.340">
+    <testcase name="AUTHZ-001b [API1 BOLA] Chan User A doc chi tiet order cua User B (403/404)" time="0.340" classname="NhomBolaIdorAuthz001BBolaUserBOrderDetail">
+      <failure type="AssertionFailure" message="Nhan HTTP 200 thay vi 403/404: expected [ 403, 404 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm BOLA / IDOR / AUTHZ-001b - BOLA User B Order Detail.]]>
+        <![CDATA[Test description: AUTHZ-001b [API1 BOLA] Chan User A doc chi tiet order cua User B (403/404).]]>
+        <![CDATA[Error message: Nhan HTTP 200 thay vi 403/404: expected [ 403, 404 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: Nhan HTTP 200 thay vi 403/404: expected [ 403, 404 ] to include 200
+   at Object.eval sandbox-script.js:1:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="AUTHZ-001b Khong ro ri thong tin order cua User B" time="0.340" classname="NhomBolaIdorAuthz001BBolaUserBOrderDetail">
+      <failure type="AssertionFailure" message="expected '{&quot;order&quot;:{&quot;id&quot;:9,&quot;user&quot;:{&quot;email&quot;:&quot;use…' to not include '9'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm BOLA / IDOR / AUTHZ-001b - BOLA User B Order Detail.]]>
+        <![CDATA[Test description: AUTHZ-001b Khong ro ri thong tin order cua User B.]]>
+        <![CDATA[Error message: expected '{"order":{"id":9,"user":{"email":"use…' to not include '9'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '{"order":{"id":9,"user":{"email":"use…' to not include '9'
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-001c - BOLA User B Video Detail" id="5af7bdd6-26e6-48bb-a779-b5c153781392" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.032">
+    <testcase name="AUTHZ-001c [API1 BOLA] Chan User A doc chi tiet video cua User B (403/404)" time="0.032" classname="NhomBolaIdorAuthz001CBolaUserBVideoDetail"/>
+    <testcase name="AUTHZ-001c Khong ro ri metadata video cua User B" time="0.032" classname="NhomBolaIdorAuthz001CBolaUserBVideoDetail"/>
+  </testsuite>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-002 - BOLA Update User B Video" id="4b9b8ea7-b2c8-418f-b659-5c46f1ffd104" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.022">
+    <testcase name="AUTHZ-002 [API1 BOLA] Chan User A sua video cua User B (403/404)" time="0.022" classname="NhomBolaIdorAuthz002BolaUpdateUserBVideo"/>
+    <testcase name="AUTHZ-002 Response khong xac nhan cap nhat thanh cong" time="0.022" classname="NhomBolaIdorAuthz002BolaUpdateUserBVideo"/>
+  </testsuite>
+  <testsuite name="Nhóm BOLA / IDOR / AUTHZ-003 - BOLA Return User B Order" id="682360e4-3bbb-4d19-a1c2-37782a8adc56" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.049">
+    <testcase name="AUTHZ-003 [API1 BOLA] Chan User A return/huy order cua User B (403/404)" time="0.049" classname="NhomBolaIdorAuthz003BolaReturnUserBOrder"/>
+    <testcase name="AUTHZ-003 Khong tra 200 OK" time="0.049" classname="NhomBolaIdorAuthz003BolaReturnUserBOrder"/>
+  </testsuite>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-004a - BFLA Mechanic Requests" id="bcba61f5-bfd4-430e-ab50-5aa7707ab8ee" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="2" errors="0" time="0.057">
+    <testcase name="AUTHZ-004a [API5 BFLA] Chan User thuong goi API mechanic service_requests (403)" time="0.057" classname="NhomBflaAmpPrivilegeEscalationAuthz004ABflaMechanicRequests">
+      <failure type="AssertionFailure" message="Nhan HTTP 200 thay vi 403: expected 200 to deeply equal 403">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm BFLA & Privilege Escalation / AUTHZ-004a - BFLA Mechanic Requests.]]>
+        <![CDATA[Test description: AUTHZ-004a [API5 BFLA] Chan User thuong goi API mechanic service_requests (403).]]>
+        <![CDATA[Error message: Nhan HTTP 200 thay vi 403: expected 200 to deeply equal 403.]]>
+        <![CDATA[Stacktrace: AssertionError: Nhan HTTP 200 thay vi 403: expected 200 to deeply equal 403
+   at Object.eval sandbox-script.js:1:9).]]>
+      </failure>
+    </testcase>
+    <testcase name="AUTHZ-004a Khong tra du lieu service_requests" time="0.057" classname="NhomBflaAmpPrivilegeEscalationAuthz004ABflaMechanicRequests">
+      <failure type="AssertionFailure" message="expected '{&quot;service_requests&quot;:[],&quot;next_offset&quot;:…' to not include 'service_request'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: a1d266f5-fe75-48ed-90ed-004f89542837.]]>
+        <![CDATA[Collection name: 02_authorization - crAPI AuthZ Tests (M04).]]>
+        <![CDATA[Request name: Nhóm BFLA & Privilege Escalation / AUTHZ-004a - BFLA Mechanic Requests.]]>
+        <![CDATA[Test description: AUTHZ-004a Khong tra du lieu service_requests.]]>
+        <![CDATA[Error message: expected '{"service_requests":[],"next_offset":…' to not include 'service_request'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '{"service_requests":[],"next_offset":…' to not include 'service_request'
+   at Object.eval sandbox-script.js:2:9).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-004b - BFLA Convert Video Admin" id="8550bb04-3f75-4843-b8a1-0116f723d50b" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="AUTHZ-004b [API5 BFLA] Chan User thuong goi convert_video (403)" time="0.018" classname="NhomBflaAmpPrivilegeEscalationAuthz004BBflaConvertVideoAdmin"/>
+    <testcase name="AUTHZ-004b Khong tra 200 OK" time="0.018" classname="NhomBflaAmpPrivilegeEscalationAuthz004BBflaConvertVideoAdmin"/>
+  </testsuite>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-005a - Mass Assignment Role" id="4be69f8c-7a43-47be-9a5a-4a4e89137854" timestamp="2026-12-20T18:12:26.563Z" tests="1" failures="0" errors="0" time="0.199">
+    <testcase name="AUTHZ-005a [API3 Mass Assignment] Server tu choi hoac bo qua ROLE_ADMIN" time="0.199" classname="NhomBflaAmpPrivilegeEscalationAuthz005AMassAssignmentRole"/>
+  </testsuite>
+  <testsuite name="Nhóm BFLA &amp; Privilege Escalation / AUTHZ-005b - Mass Assignment Video Params" id="34f93749-cca4-434a-908a-66d2715f2c9e" timestamp="2026-12-20T18:12:26.563Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="AUTHZ-005b [API3 Mass Assignment] Server tu choi hoac bo qua conversion_params" time="0.016" classname="NhomBflaAmpPrivilegeEscalationAuthz005BMassAssignmentVideoParams"/>
+  </testsuite>
+  <testsuite name="Nhóm Unauthenticated &amp; Method-level / AUTHZ-007 - Access Orders Without Token" id="0f3fcc56-89d8-4797-a73a-aeca34b79930" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="AUTHZ-007 [Unauthenticated] Tra dung 401 khi thieu token" time="0.010" classname="NhomUnauthenticatedAmpMethodLevelAuthz007AccessOrdersWithoutToken"/>
+    <testcase name="AUTHZ-007 Khong ro ri du lieu orders" time="0.010" classname="NhomUnauthenticatedAmpMethodLevelAuthz007AccessOrdersWithoutToken"/>
+  </testsuite>
+  <testsuite name="Nhóm Unauthenticated &amp; Method-level / AUTHZ-007b - Access Vehicle GPS Without Token" id="d9eb20de-bc11-46d6-aa77-571622afb766" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="AUTHZ-007b [Unauthenticated] Tra dung 401 khi thieu token" time="0.007" classname="NhomUnauthenticatedAmpMethodLevelAuthz007BAccessVehicleGpsWithoutToken"/>
+    <testcase name="AUTHZ-007b Khong ro ri toa do GPS" time="0.007" classname="NhomUnauthenticatedAmpMethodLevelAuthz007BAccessVehicleGpsWithoutToken"/>
+  </testsuite>
+  <testsuite name="Nhóm Unauthenticated &amp; Method-level / AUTHZ-008 - Method Tampering DELETE Order" id="3ad95a42-b34a-4741-8fa8-162a2f29a3f8" timestamp="2026-12-20T18:12:26.563Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="AUTHZ-008 [Method Tampering] Chan DELETE (403/405)" time="0.010" classname="NhomUnauthenticatedAmpMethodLevelAuthz008MethodTamperingDeleteOrder"/>
+    <testcase name="AUTHZ-008 Khong xoa thanh cong (200/204)" time="0.010" classname="NhomUnauthenticatedAmpMethodLevelAuthz008MethodTamperingDeleteOrder"/>
+  </testsuite>
+</testsuites>
