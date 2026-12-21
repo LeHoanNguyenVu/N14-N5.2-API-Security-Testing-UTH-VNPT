@@ -714,7 +714,7 @@
       "response": []
     },
     {
-      "name": "API-03 - Forget Password",
+      "name": "AUTH-016 - Forget Password",
       "event": [
         {
           "listen": "test",
@@ -759,7 +759,7 @@
       "response": []
     },
     {
-      "name": "API-04 - Check OTP v3",
+      "name": "AUTH-017 - Check OTP v3",
       "event": [
         {
           "listen": "test",
@@ -802,7 +802,7 @@
       "response": []
     },
     {
-      "name": "API-05 - Check OTP v2 (Shadow API)",
+      "name": "AUTH-018 - Check OTP v2 (Shadow API)",
       "event": [
         {
           "listen": "test",
@@ -845,7 +845,7 @@
       "response": []
     },
     {
-      "name": "API-06 - Reset Password (No Old Pass)",
+      "name": "AUTH-019 - Reset Password (No Old Pass)",
       "event": [
         {
           "listen": "test",
@@ -892,6 +892,116 @@
             "v2",
             "user",
             "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AUTH-020 - Change Email Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Yeu cau doi email phan hoi 200/202 va khong loi 500', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 202, 400, 403]);",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});",
+              "pm.test('Khong lo ma xac minh email trong response', function () {",
+              "    pm.expect(pm.response.text()).to.not.match(/\\b\\d{6}\\b/);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userA_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"old_email\": \"{{userA_email}}\",\r\n  \"new_email\": \"{{userA_newEmail}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/identity/api/v2/user/change-email",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "identity",
+            "api",
+            "v2",
+            "user",
+            "change-email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AUTH-021 - Verify Email Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi token doi email sai 000000 (400/401/403/500)', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userA_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"old_email\": \"{{userA_email}}\",\r\n  \"new_email\": \"{{userA_newEmail}}\",\r\n  \"token\": \"{{email_change_token}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/identity/api/v2/user/verify-email-token",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "identity",
+            "api",
+            "v2",
+            "user",
+            "verify-email-token"
           ]
         }
       },

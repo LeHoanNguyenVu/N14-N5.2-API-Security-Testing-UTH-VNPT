@@ -293,6 +293,176 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "INP-007 - Upload User Picture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Upload anh dai dien hop le thanh cong (200/201)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "pm.test('Khong tra ve loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "assets/images.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/user/pictures",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "user",
+                "pictures"
+              ]
+            },
+            "description": "Upload anh mau `assets/images.jpg`. Can dat Working directory la `01_Phase1_OWASP_crAPI/04_Postman_Collection`."
+          },
+          "response": []
+        },
+        {
+          "name": "INP-008 - Resend Vehicle Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Resend vehicle email phan hoi hop le (200/202) va khong loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 202]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/identity/api/v2/vehicle/resend_email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "identity",
+                "api",
+                "v2",
+                "vehicle",
+                "resend_email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "INP-009 - Apply Shop Coupon",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Ap dung ma coupon phan hoi hop le (200/400/422) va khong loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 422]);",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"coupon_code\": \"{{coupon_code}}\",\r\n  \"amount\": 75\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/shop/apply_coupon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "shop",
+                "apply_coupon"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "INP-010 - Add Community Comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Them binh luan bai viet thanh cong (200/201) va khong loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"content\": \"Safe test comment for ZAP scan\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/community/api/v2/community/posts/{{postId}}/comment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "community",
+                "api",
+                "v2",
+                "community",
+                "posts",
+                "{{postId}}",
+                "comment"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
