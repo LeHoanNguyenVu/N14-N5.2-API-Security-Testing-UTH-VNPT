@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04T21:30:00.000Z" agent="Gemini-SEC02-Builder" version="24.7.17" type="device">
+  <diagram id="sec02-erd-v2" name="2. ERD &amp; Cross-Service Data Linkage (Fixed)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;&lt;font style='font-size:16px'&gt;MÔ HÌNH QUAN HỆ DỮ LIỆU (ERD) &amp;amp; CHUỖI LIÊN KẾT KHAI THÁC LIÊN DỊCH VỤ&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:12px;color:#BEE3F8'&gt;Đề tài N5.2 (SEC-02) | Liên kết khóa định danh giữa PostgreSQL &amp;amp; MongoDB (Dữ liệu giả lập) | M02: Phạm Đức Minh&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1640" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2C5282;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="135" width="450" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;&lt;font color='#FFFFFF' style='font-size:13px'&gt;2. PROFILE MEDIA (Video)&lt;/font&gt;&lt;/b&gt; &amp;nbsp;&lt;font color='#BEE3F8' style='font-size:11px'&gt;[PostgreSQL / Disk]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2C5282;strokeColor=#2C5282;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="135" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="• &lt;b&gt;PK:&lt;/b&gt; &lt;code&gt;video_id&lt;/code&gt; (int)&lt;br&gt;• &lt;b&gt;FK:&lt;/b&gt; &lt;code&gt;user_id&lt;/code&gt; → &lt;code&gt;USER.id&lt;/code&gt;&lt;br&gt;• &lt;code&gt;videoName&lt;/code&gt;, &lt;code&gt;video_url&lt;/code&gt;&lt;br&gt;• &lt;code&gt;conversion_params&lt;/code&gt; (tham số lệnh hệ thống)&lt;br&gt;• &lt;font color='#C53030'&gt;&lt;b&gt;Lộ qua API-10 (BOLA/BOPLA), API-11 (BFLA)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;i&gt;API: API-08, API-09, API-10, API-11&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=12;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="58" y="183" width="434" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="635" y="135" width="450" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;&lt;font color='#FFFFFF' style='font-size:13px'&gt;1. USER (Tài khoản trung tâm)&lt;/font&gt;&lt;/b&gt; &amp;nbsp;&lt;font color='#BEE3F8' style='font-size:11px'&gt;[PostgreSQL]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="635" y="135" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="• &lt;b&gt;PK:&lt;/b&gt; &lt;code&gt;id&lt;/code&gt; (int), &lt;code&gt;email&lt;/code&gt; (unique)&lt;br&gt;• &lt;code&gt;name&lt;/code&gt;, &lt;code&gt;number&lt;/code&gt; (SĐT), &lt;code&gt;password&lt;/code&gt;&lt;br&gt;• &lt;code&gt;role&lt;/code&gt; (&lt;code&gt;USER&lt;/code&gt; / &lt;code&gt;MECHANIC&lt;/code&gt; / &lt;code&gt;ADMIN&lt;/code&gt;)&lt;br&gt;• &lt;code&gt;available_credit&lt;/code&gt; (số dư tiền ảo)&lt;br&gt;• &lt;code&gt;picture_url&lt;/code&gt;, &lt;code&gt;video_id&lt;/code&gt;&lt;br&gt;• &lt;i&gt;API: API-01, API-06, API-07, API-12, API-13&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=12;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="643" y="183" width="434" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="135" width="450" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;&lt;font color='#FFFFFF' style='font-size:13px'&gt;3. VEHICLE &amp;amp; LOCATION&lt;/font&gt;&lt;/b&gt; &amp;nbsp;&lt;font color='#BEE3F8' style='font-size:11px'&gt;[PostgreSQL]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#2B6CB0;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="135" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="• &lt;b&gt;PK:&lt;/b&gt; &lt;code&gt;id&lt;/code&gt;, &lt;code&gt;uuid&lt;/code&gt; (&lt;code&gt;vehicleId&lt;/code&gt;)&lt;br&gt;• &lt;b&gt;FK:&lt;/b&gt; &lt;code&gt;owner_id&lt;/code&gt; → &lt;code&gt;USER.id&lt;/code&gt;&lt;br&gt;• &lt;code&gt;vin&lt;/code&gt; (17 ký tự), &lt;code&gt;pincode&lt;/code&gt; (4 số)&lt;br&gt;• &lt;code&gt;vehicleLocation {latitude, longitude}&lt;/code&gt;&lt;br&gt;• &lt;font color='#C53030'&gt;&lt;b&gt;Lộ GPS qua API-16 (BOLA)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;i&gt;API: API-14, API-15, API-16, API-17&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=12;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="1228" y="183" width="434" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#276749;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="565" width="450" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;&lt;font color='#FFFFFF' style='font-size:13px'&gt;6. POST, COMMENT &amp;amp; COUPON&lt;/font&gt;&lt;/b&gt; &amp;nbsp;&lt;font color='#BEE3F8' style='font-size:11px'&gt;[MongoDB]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#276749;strokeColor=#276749;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="565" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="• &lt;b&gt;Post PK:&lt;/b&gt; &lt;code&gt;id&lt;/code&gt; | &lt;code&gt;title&lt;/code&gt;, &lt;code&gt;content&lt;/code&gt;, &lt;code&gt;comments&lt;/code&gt;&lt;br&gt;• &lt;code&gt;author {email, vehicleid}&lt;/code&gt; &lt;font color='#C53030'&gt;&lt;b&gt;(Lộ PII!)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;b&gt;Coupon:&lt;/b&gt; &lt;code&gt;coupon_code&lt;/code&gt;, &lt;code&gt;amount&lt;/code&gt;&lt;br&gt;• &lt;font color='#C53030'&gt;&lt;b&gt;API-27 (BOPLA), API-31 (NoSQL Injection)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;i&gt;API: API-27, API-28, API-29, API-30, API-31&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=12;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="58" y="613" width="434" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#553C9A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="635" y="565" width="450" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;&lt;font color='#FFFFFF' style='font-size:13px'&gt;4. SHOP ORDER &amp;amp; PRODUCT&lt;/font&gt;&lt;/b&gt; &amp;nbsp;&lt;font color='#BEE3F8' style='font-size:11px'&gt;[PostgreSQL]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#553C9A;strokeColor=#553C9A;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="635" y="565" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="• &lt;b&gt;Product PK:&lt;/b&gt; &lt;code&gt;id&lt;/code&gt; | &lt;code&gt;name&lt;/code&gt;, &lt;code&gt;price&lt;/code&gt;&lt;br&gt;• &lt;b&gt;Order PK:&lt;/b&gt; &lt;code&gt;order_id&lt;/code&gt;&lt;br&gt;• &lt;b&gt;FK:&lt;/b&gt; &lt;code&gt;user_id&lt;/code&gt; → &lt;code&gt;USER.id&lt;/code&gt;, &lt;code&gt;product_id&lt;/code&gt;&lt;br&gt;• &lt;code&gt;quantity&lt;/code&gt;, &lt;code&gt;status&lt;/code&gt;&lt;br&gt;• &lt;font color='#C53030'&gt;&lt;b&gt;Xem &amp;amp; trả đơn người khác: API-20, API-22 (BOLA)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;i&gt;API: API-18, API-19, API-20, API-21, API-22&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=12;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="643" y="613" width="434" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B46C1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="565" width="450" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;&lt;font color='#FFFFFF' style='font-size:13px'&gt;5. SERVICE REPORT (Sửa xe)&lt;/font&gt;&lt;/b&gt; &amp;nbsp;&lt;font color='#BEE3F8' style='font-size:11px'&gt;[PostgreSQL]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B46C1;strokeColor=#6B46C1;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="565" width="450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="• &lt;b&gt;PK:&lt;/b&gt; &lt;code&gt;report_id&lt;/code&gt;, &lt;code&gt;mechanic_code&lt;/code&gt;&lt;br&gt;• &lt;b&gt;FK:&lt;/b&gt; &lt;code&gt;vehicle_id&lt;/code&gt; (VIN), &lt;code&gt;owner_email&lt;/code&gt;&lt;br&gt;• &lt;code&gt;problem_details&lt;/code&gt;, &lt;code&gt;status&lt;/code&gt;&lt;br&gt;• &lt;font color='#C53030'&gt;&lt;b&gt;API-24 (SSRF), API-26 (BFLA đọc toàn bộ)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;• &lt;i&gt;API: API-24, API-25, API-26&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=12;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="1228" y="613" width="434" height="209" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="1 : 1 (user_id / video_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;fontSize=11.5;fontColor=#1A202C;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="1 : N (owner_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;fontSize=11.5;fontColor=#1A202C;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="1 : N (user_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;fontSize=11.5;fontColor=#1A202C;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="15">
+          <mxGeometry relative="1" as="geometry" x="-0.52" y="0">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="1 : N (vin)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;fontSize=11.5;fontColor=#1A202C;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.62;exitY=1;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="9" target="18">
+          <mxGeometry relative="1" as="geometry" x="0.35" y="0">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="Liên kết logic
+(author.email)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.8;dashed=1;dashPattern=4 4;strokeColor=#2B6CB0;fontSize=11;fontColor=#2B6CB0;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.82;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="12">
+          <mxGeometry relative="1" as="geometry" x="0.25" y="0">
+            <mxPoint as="offset"/>
+            <Array as="points">
+              <mxPoint x="568" y="352"/>
+              <mxPoint x="568" y="658"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="Chuỗi rò rỉ liên dịch vụ: Post.author.vehicleid (API-27) → Truy vấn GPS (API-16)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;dashed=1;dashPattern=8 5;strokeColor=#C53030;fontSize=11.5;fontColor=#C53030;fontStyle=1;labelBackgroundColor=#FFF5F5;labelBorderColor=#FEB2B2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="12" target="9">
+          <mxGeometry relative="1" as="geometry" x="0.24" y="0">
+            <mxPoint as="offset"/>
+            <Array as="points">
+              <mxPoint x="275" y="495"/>
+              <mxPoint x="1332" y="495"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
