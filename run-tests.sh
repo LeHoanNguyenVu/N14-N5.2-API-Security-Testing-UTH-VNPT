@@ -46,6 +46,7 @@ for name in "${COLLECTIONS[@]}"; do
       --env-var "userA_password=${USER_PASS}" \
       --env-var "userB_password=${USER_PASS}" \
       --insecure \
+      --working-dir "$COL_DIR" \
       --silent || true
   fi
 
@@ -56,6 +57,7 @@ for name in "${COLLECTIONS[@]}"; do
     --env-var "userA_password=${USER_PASS}" \
     --env-var "userB_password=${USER_PASS}" \
     --insecure \
+    --working-dir "$COL_DIR" \
     -r "cli,htmlextra,junit" \
     --reporter-htmlextra-export "${REPORT_DIR}/${name}-report.html" \
     --reporter-htmlextra-title "N14 crAPI Security Report - ${name} (${TODAY})" \

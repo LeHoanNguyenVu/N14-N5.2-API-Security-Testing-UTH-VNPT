@@ -48,3 +48,5 @@ Thumbs.db
 # === Newman runtime environment tam ===
 *.tmp.json
 .runtime_env.json
+
+!01_Phase1_OWASP_crAPI/04_Postman_Collection/assets/test.mp4
