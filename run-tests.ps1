@@ -41,6 +41,7 @@ try {
                 --env-var "userA_password=$UserPass" `
                 --env-var "userB_password=$UserPass" `
                 --insecure `
+                --working-dir $ColDir `
                 --silent
         }
 
@@ -51,6 +52,7 @@ try {
             --env-var "userA_password=$UserPass" `
             --env-var "userB_password=$UserPass" `
             --insecure `
+            --working-dir $ColDir `
             -r "cli,htmlextra,junit" `
             --reporter-htmlextra-export "$ReportDir/$name-report.html" `
             --reporter-htmlextra-title "N14 crAPI Security Report - $name ($Today)" `

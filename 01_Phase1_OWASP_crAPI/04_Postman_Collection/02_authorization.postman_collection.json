@@ -3,6 +3,16 @@
     "name": "02_authorization - crAPI AuthZ Tests (M04)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{userA_token}}",
+        "type": "string"
+      }
+    ]
+  },
   "item": [
     {
       "name": "Nhóm Baseline",
@@ -33,9 +43,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// [MAU ASSERTION CHUAN QA-03 - M04 Authorization]",
-                  "pm.test('Kiem soat phan quyen (dieu chinh status ky vong theo tung TC)', function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 401, 403, 404]);",
+                  "// [QA-03 - M04 Authorization]",
+                  "pm.test('User A truy cap profile cua chinh minh thanh cong (200)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
                   "});",
                   "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
                   "    pm.expect(pm.response.responseTime).to.be.below(3000);",
@@ -47,6 +57,22 @@
         },
         {
           "name": "AUTHZ-BASE-02 - Get Own Vehicle GPS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User A xem vi tri xe cua chinh minh thanh cong (200)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -69,6 +95,22 @@
         },
         {
           "name": "AUTHZ-BASE-03 - Get Own Orders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User A xem danh sach don hang cua chinh minh thanh cong (200)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -95,6 +137,19 @@
       "item": [
         {
           "name": "AUTHZ-001a - BOLA User B Vehicle GPS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User A xem vi tri xe cua User B (403/404)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -117,6 +172,19 @@
         },
         {
           "name": "AUTHZ-001b - BOLA User B Order Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User A xem chi tiet don hang cua User B (403/404)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -138,6 +206,19 @@
         },
         {
           "name": "AUTHZ-002 - BOLA Update User B Video",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User A cap nhat video cua User B (403/404)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PUT",
             "header": [],
@@ -169,6 +250,19 @@
         },
         {
           "name": "AUTHZ-003 - BOLA Return User B Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User A thao tac tra don hang cua User B (403/404)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
@@ -201,6 +295,19 @@
       "item": [
         {
           "name": "AUTHZ-004a - BFLA Mechanic Requests",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User thuong truy cap API danh cho Mechanic (403)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -221,6 +328,19 @@
         },
         {
           "name": "AUTHZ-004b - BFLA Convert Video Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User thuong goi API convert_video cua nguoi khac (403/404)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -249,6 +369,22 @@
         },
         {
           "name": "AUTHZ-005a - Mass Assignment Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Khong cho phep tu gan quyen ROLE_ADMIN khi dang ky', function () {",
+                  "    pm.expect(pm.response.text()).to.not.include('ROLE_ADMIN');",
+                  "});",
+                  "pm.test('Khong tra ve loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -281,6 +417,20 @@
         },
         {
           "name": "AUTHZ-005b - Mass Assignment Video Params",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Khong cho phep ghi de truong noi bo conversion_params', function () {",
+                  "    const text = pm.response.text();",
+                  "    pm.expect(text).to.not.include('-v codec');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "bearer",
@@ -327,6 +477,19 @@
       "item": [
         {
           "name": "AUTHZ-007 - Access Orders Without Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi truy cap danh sach don hang khi khong co token (401)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -351,6 +514,19 @@
         },
         {
           "name": "AUTHZ-008 - Method Tampering DELETE Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi phuong thuc DELETE khong duoc phep tren order (403/405)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403, 405]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
             "header": [],

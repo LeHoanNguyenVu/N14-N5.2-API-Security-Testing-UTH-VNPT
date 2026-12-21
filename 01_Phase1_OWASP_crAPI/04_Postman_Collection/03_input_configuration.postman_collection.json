@@ -3,6 +3,16 @@
     "name": "03_input_configuration - crAPI Input & Config Tests (M05)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{userA_token}}",
+        "type": "string"
+      }
+    ]
+  },
   "item": [
     {
       "name": "Nhóm 1: Input Validation & Boundary",
@@ -41,11 +51,12 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// [MAU ASSERTION CHUAN QA-03 - M05 Input & Configuration]",
-                  "pm.test('API khong tra ve loi 500 khi nhan input bat thuong', function () {",
-                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "// [QA-03 - M05 Input & Configuration]",
+                  "pm.test('Tu choi so luong don hang am (400/422)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
                   "});",
-                  "pm.test('Khong lo traceback trong response', function () {",
+                  "pm.test('Khong tra ve loi 500 hoac traceback', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
                   "    pm.expect(pm.response.text().toLowerCase()).to.not.include('traceback');",
                   "});"
                 ]
@@ -55,6 +66,22 @@
         },
         {
           "name": "INP-002 - Invalid Data Type Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi kieu du lieu khong hop le (400/422)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "pm.test('Khong tra ve loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
@@ -84,6 +111,22 @@
         },
         {
           "name": "INP-003 - NoSQL Operator in Coupon",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi coupon dang object khong hop le (400/404/422)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 404, 422]);",
+                  "});",
+                  "pm.test('Khong tra ve loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
@@ -114,6 +157,22 @@
         },
         {
           "name": "INP-004 - SQL Syntax in Login Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi email khong hop le (400/401)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+                  "});",
+                  "pm.test('Khong tra ve loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -146,6 +205,22 @@
         },
         {
           "name": "INP-005 - Script Tag in Community Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('API khong tra ve loi 500 khi nhan ky tu dac biet', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});",
+                  "pm.test('Khong phan xa nguyen van the HTML trong JSON tra ve', function () {",
+                  "    pm.expect(pm.response.text()).to.not.include('alert(1)');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
@@ -176,12 +251,28 @@
         },
         {
           "name": "INP-006 - Internal URL in Mechanic API",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi URL dich noi bo trong mechanic_api (400/403/422)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 403, 422]);",
+                  "});",
+                  "pm.test('Khong tra ve du lieu tu dich vu noi bo mailhog', function () {",
+                  "    pm.expect(pm.response.text().toLowerCase()).to.not.include('mailhog');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"mechanic_api\": \"http://mailhog:8025/api/v2/messages\", \"repeat_request_if_failed\": false, \"number_of_repeats\": 1, \"mechanic_code\": \"TRAC_MECH1\", \"vin\": \"1HGCM82633A004352\", \"problem_details\": \"Engine check\"}",
+              "raw": "{\"mechanic_api\": \"http://mailhog:8025/api/v2/messages\", \"repeat_request_if_failed\": false, \"number_of_repeats\": 1, \"mechanic_code\": \"{{mechanic_code}}\", \"vin\": \"{{userA_vin}}\", \"problem_details\": \"Engine check\"}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -210,6 +301,24 @@
       "item": [
         {
           "name": "CFG-001 - Malformed JSON Verbose Error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tra ve 400 khi nhan JSON sai cu phap', function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "pm.test('Khong lo chi tiet stack trace trong thong bao loi', function () {",
+                  "    const txt = pm.response.text().toLowerCase();",
+                  "    pm.expect(txt).to.not.include('exception');",
+                  "    pm.expect(txt).to.not.include('traceback');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -242,6 +351,21 @@
         },
         {
           "name": "CFG-002 - CORS Policy Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Khong cau hinh CORS mo rong cho origin la', function () {",
+                  "    const acao = pm.response.headers.get('Access-Control-Allow-Origin') || '';",
+                  "    pm.expect(acao).to.not.equal('*');",
+                  "    pm.expect(acao).to.not.equal('https://untrusted.example.com');",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -275,6 +399,19 @@
         },
         {
           "name": "CFG-003 - Actuator Health Exposure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Khong cong khai endpoint quan tri actuator/health (401/403/404)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403, 404]);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"
@@ -297,6 +434,22 @@
         },
         {
           "name": "CFG-004 - Login Rate Limit Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tu choi dang nhap sai mat khau (401/429)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 429]);",
+                  "});",
+                  "pm.test('Khong tra ve loi 500', function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "auth": {
               "type": "noauth"

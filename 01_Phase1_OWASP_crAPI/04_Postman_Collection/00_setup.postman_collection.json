@@ -6,6 +6,19 @@
   "item": [
     {
       "name": "Signup User A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Signup User A thanh cong hoac da ton tai (200/201/403)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 403]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -35,6 +48,19 @@
     },
     {
       "name": "Signup User B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Signup User B thanh cong hoac da ton tai (200/201/403)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 403]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -79,12 +105,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200) {",
+              "pm.test('Login User A tra ve 200 va co token', function () {",
+              "    pm.response.to.have.status(200);",
               "    const res = pm.response.json();",
-              "    if (res.token) {",
-              "        pm.environment.set(\"userA_token\", res.token);",
-              "    }",
-              "}"
+              "    pm.expect(res).to.have.property('token').and.to.be.a('string').and.not.empty;",
+              "    pm.environment.set(\"userA_token\", res.token);",
+              "});"
             ]
           }
         }
@@ -124,12 +150,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200) {",
+              "pm.test('Login User B tra ve 200 va co token', function () {",
+              "    pm.response.to.have.status(200);",
               "    const res = pm.response.json();",
-              "    if (res.token) {",
-              "        pm.environment.set(\"userB_token\", res.token);",
-              "    }",
-              "}"
+              "    pm.expect(res).to.have.property('token').and.to.be.a('string').and.not.empty;",
+              "    pm.environment.set(\"userB_token\", res.token);",
+              "});"
             ]
           }
         }
@@ -163,6 +189,19 @@
     },
     {
       "name": "Add Vehicle User A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Add Vehicle User A thanh cong hoac da gan xe (200/201/403)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 403]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -203,6 +242,19 @@
     },
     {
       "name": "Add Vehicle User B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Add Vehicle User B thanh cong hoac da gan xe (200/201/403)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 403]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -249,12 +301,16 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200) {",
+              "pm.test('Get Vehicles User A tra ve 200 va luu vehicleId/vin', function () {",
+              "    pm.response.to.have.status(200);",
               "    const res = pm.response.json();",
-              "    if (res.length > 0 && res[0].uuid) {",
-              "        pm.environment.set(\"userA_vehicleId\", res[0].uuid);",
+              "    pm.expect(res).to.be.an('array').and.not.empty;",
+              "    pm.expect(res[0]).to.have.property('uuid');",
+              "    pm.environment.set(\"userA_vehicleId\", res[0].uuid);",
+              "    if (res[0].vin) {",
+              "        pm.environment.set(\"userA_vin\", res[0].vin);",
               "    }",
-              "}"
+              "});"
             ]
           }
         }
@@ -296,12 +352,13 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200) {",
+              "pm.test('Get Vehicles User B tra ve 200 va luu vehicleId', function () {",
+              "    pm.response.to.have.status(200);",
               "    const res = pm.response.json();",
-              "    if (res.length > 0 && res[0].uuid) {",
-              "        pm.environment.set(\"userB_vehicleId\", res[0].uuid);",
-              "    }",
-              "}"
+              "    pm.expect(res).to.be.an('array').and.not.empty;",
+              "    pm.expect(res[0]).to.have.property('uuid');",
+              "    pm.environment.set(\"userB_vehicleId\", res[0].uuid);",
+              "});"
             ]
           }
         }
@@ -343,6 +400,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "pm.test('Create Order User B phan hoi hop le (200/201/400)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400]);",
+              "});",
               "if (pm.response.code === 200 || pm.response.code === 201) {",
               "    const res = pm.response.json();",
               "    if (res.id) {",
@@ -391,6 +451,57 @@
       "response": []
     },
     {
+      "name": "Get Orders User B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get Orders User B tra ve 200 va luu userB_orderId', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    const list = Array.isArray(res) ? res : (res.orders || []);",
+              "    pm.expect(list).to.be.an('array').and.not.empty;",
+              "    if (list[0] && list[0].id) {",
+              "        pm.environment.set(\"userB_orderId\", list[0].id);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userB_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/workshop/api/shop/orders/all",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workshop",
+            "api",
+            "shop",
+            "orders",
+            "all"
+          ]
+        },
+        "description": "Du phong lay `userB_orderId` tu danh sach don hang cua User B trong truong hop Create Order bi 400 (het credit)."
+      },
+      "response": []
+    },
+    {
       "name": "Upload Video User B",
       "event": [
         {
@@ -398,12 +509,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200 || pm.response.code === 201) {",
+              "pm.test('Upload Video User B tra ve 200/201 va luu videoId', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
               "    const res = pm.response.json();",
-              "    if (res.id) {",
-              "        pm.environment.set(\"userB_videoId\", res.id);",
-              "    }",
-              "}"
+              "    pm.expect(res).to.have.property('id');",
+              "    pm.environment.set(\"userB_videoId\", res.id);",
+              "});"
             ]
           }
         }
@@ -427,9 +538,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": [
-                "/C:/Users/Admin/Downloads/M06-DOC/test.mp4"
-              ]
+              "src": "assets/test.mp4"
             }
           ]
         },
@@ -446,7 +555,56 @@
             "videos"
           ]
         },
-        "description": "Nhập file .mp4 bất kỳ trên máy vào trường `file` (form-data) trước khi bấm Send."
+        "description": "Upload video mẫu `assets/test.mp4`. Với Newman dùng `--working-dir 01_Phase1_OWASP_crAPI/04_Postman_Collection`; với Postman Desktop đặt Settings -> General -> Working directory tới thư mục `01_Phase1_OWASP_crAPI/04_Postman_Collection`."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Mechanics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get Mechanics tra ve 200 va luu mechanic_code', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    const list = Array.isArray(res) ? res : (res.mechanics || []);",
+              "    pm.expect(list).to.be.an('array').and.not.empty;",
+              "    pm.expect(list[0]).to.have.property('mechanic_code');",
+              "    pm.environment.set(\"mechanic_code\", list[0].mechanic_code);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userA_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/workshop/api/mechanic/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workshop",
+            "api",
+            "mechanic",
+            ""
+          ]
+        },
+        "description": "Tự động lấy danh sách mechanic thực tế từ crAPI và lưu `mechanic_code` đầu tiên vào biến môi trường `{{mechanic_code}}` cho INP-006."
       },
       "response": []
     }

@@ -39,9 +39,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// [MAU ASSERTION CHUAN QA-03 - M03 Authentication]",
-              "pm.test('Status code hop le theo kich ban Auth', function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 401]);",
+              "// [QA-03 - M03 Authentication]",
+              "pm.test('Tu choi truy cap khong co token (401)', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
               "});",
               "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
               "    pm.expect(pm.response.responseTime).to.be.below(3000);",
@@ -56,6 +56,22 @@
     },
     {
       "name": "AUTH-002 - Access With Invalid Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi token khong hop le (401)', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "pm.test('Khong lo stack trace trong response', function () {",
+              "    pm.expect(pm.response.text()).to.not.include('Exception');",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -97,6 +113,20 @@
               "    \"eyJzdWIiOiJ1c2VyX2FfdGVzdEBleGFtcGxlLmNvbSIsInJvbGUiOiJST0xFX1VTRVIiLCJpYXQiOjE1Nzc4MzY4MDAsImV4cCI6MTU3Nzg0MDQwMH0.\" +",
               "    \"SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c\";",
               "pm.environment.set(\"expired_token\", expiredJwt);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi token het han (401)', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
             ]
           }
         }
@@ -144,6 +174,20 @@
               "pm.environment.set(\"modified_token\", modifiedJwt);"
             ]
           }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi JWT bi chinh sua chu ky (401)', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
+            ]
+          }
         }
       ],
       "request": {
@@ -177,6 +221,22 @@
     },
     {
       "name": "AUTH-006 - Register Valid Info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Dang ky tai khoan hop le thanh cong (200/201)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -206,6 +266,22 @@
     },
     {
       "name": "AUTH-007 - Register Existing Email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi dang ky email da ton tai (400/403/409)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 403, 409]);",
+              "});",
+              "pm.test('Khong tra ve loi 500', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -235,6 +311,22 @@
     },
     {
       "name": "AUTH-008 - Register Invalid Email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi email sai dinh dang (400/422)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "pm.test('Khong tra ve loi 500', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -264,6 +356,22 @@
     },
     {
       "name": "AUTH-009 - Register Missing Fields",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi dang ky thieu truong bat buoc (400/422)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "pm.test('Khong tra ve loi 500', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -293,6 +401,19 @@
     },
     {
       "name": "AUTH-010 - Register Weak Password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi mat khau yeu 123456 (400/422)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -322,6 +443,22 @@
     },
     {
       "name": "AUTH-005 - Login Valid Credentials",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Dang nhap hop le tra ve 200 va co JWT token', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    pm.expect(res).to.have.property('token').and.to.be.a('string').and.not.empty;",
+              "    pm.environment.set(\"userA_token\", res.token);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -351,6 +488,23 @@
     },
     {
       "name": "AUTH-011 - Login Incorrect Password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi dang nhap sai mat khau (401)', function () {",
+              "    pm.expect(pm.response.code).to.equal(401);",
+              "});",
+              "pm.test('Khong tra ve token hop le khi sai mat khau', function () {",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.token).to.not.be.ok;",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -380,6 +534,23 @@
     },
     {
       "name": "AUTH-012 - Login Non-existent Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi tai khoan khong ton tai (401/404)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([401, 404]);",
+              "});",
+              "pm.test('Khong tra ve token hop le khi tai khoan khong ton tai', function () {",
+              "    const res = pm.response.json();",
+              "    pm.expect(res.token).to.not.be.ok;",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -409,6 +580,22 @@
     },
     {
       "name": "AUTH-013 - Login Empty Credentials",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi thong tin dang nhap rong (400/401)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+              "});",
+              "pm.test('Khong tra ve loi 500', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -438,6 +625,22 @@
     },
     {
       "name": "AUTH-014 - Login Missing Password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi dang nhap thieu mat khau (400/401)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+              "});",
+              "pm.test('Khong tra ve loi 500', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -467,6 +670,22 @@
     },
     {
       "name": "AUTH-015 - Login Invalid Email Format",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi email sai dinh dang khi dang nhap (400/401)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+              "});",
+              "pm.test('Khong tra ve loi 500', function () {",
+              "    pm.expect(pm.response.code).to.not.equal(500);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -496,6 +715,22 @@
     },
     {
       "name": "API-03 - Forget Password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Forget password phan hoi 200/202', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 202]);",
+              "});",
+              "pm.test('Khong lo gia tri ma OTP trong response body', function () {",
+              "    pm.expect(pm.response.text()).to.not.match(/\\b\\d{4,6}\\b/);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -525,6 +760,19 @@
     },
     {
       "name": "API-04 - Check OTP v3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tu choi OTP sai 0000 (khong tra 200)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 429, 500]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -555,6 +803,19 @@
     },
     {
       "name": "API-05 - Check OTP v2 (Shadow API)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Endpoint cu v2/check-otp phai bi vo hieu hoa (404/410)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([404, 410]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -585,6 +846,19 @@
     },
     {
       "name": "API-06 - Reset Password (No Old Pass)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Doi mat khau khong co mat khau cu phai bi tu choi (400/403)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 403]);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
