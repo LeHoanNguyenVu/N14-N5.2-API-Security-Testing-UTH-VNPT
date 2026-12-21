@@ -129,6 +129,44 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "AUTHZ-BASE-04 - Get Community Post Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User A xem chi tiet bai viet cong dong thanh cong (200)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "pm.test('Thoi gian phan hoi duoi 3000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/community/api/v2/community/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "community",
+                "api",
+                "v2",
+                "community",
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -361,6 +399,53 @@
                 {
                   "key": "video_id",
                   "value": "{{userB_videoId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHZ-004c - Mechanic Receive Report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Chan User thuong goi API receive_report danh cho Mechanic (403)', function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/workshop/api/mechanic/receive_report?mechanic_code={{mechanic_code}}&problem_details=Engine+check&vin={{userA_vin}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "workshop",
+                "api",
+                "mechanic",
+                "receive_report"
+              ],
+              "query": [
+                {
+                  "key": "mechanic_code",
+                  "value": "{{mechanic_code}}"
+                },
+                {
+                  "key": "problem_details",
+                  "value": "Engine+check"
+                },
+                {
+                  "key": "vin",
+                  "value": "{{userA_vin}}"
                 }
               ]
             }

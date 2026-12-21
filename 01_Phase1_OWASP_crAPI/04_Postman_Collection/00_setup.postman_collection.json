@@ -217,7 +217,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"vin\": \"3Y7USY6CS8C73B56B\",\r\n  \"pincode\": \"8344\"\r\n}",
+          "raw": "{\r\n  \"vin\": \"{{userA_vin}}\",\r\n  \"pincode\": \"{{userA_pincode}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -270,7 +270,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"vin\": \"6ERH720C720G09UAD\",\r\n  \"pincode\": \"2393\"\r\n}",
+          "raw": "{\r\n  \"vin\": \"{{userB_vin}}\",\r\n  \"pincode\": \"{{userB_pincode}}\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -605,6 +605,103 @@
           ]
         },
         "description": "Tự động lấy danh sách mechanic thực tế từ crAPI và lưu `mechanic_code` đầu tiên vào biến môi trường `{{mechanic_code}}` cho INP-006."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Shop Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get Shop Products tra ve 200 va danh sach san pham', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    const list = Array.isArray(res) ? res : (res.products || []);",
+              "    pm.expect(list).to.be.an('array').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userA_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/workshop/api/shop/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workshop",
+            "api",
+            "shop",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Recent Community Posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get Recent Community Posts tra ve 200 va luu postId', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const res = pm.response.json();",
+              "    const posts = Array.isArray(res) ? res : (res.posts || []);",
+              "    pm.expect(posts).to.be.an('array').and.not.empty;",
+              "    if (posts[0] && posts[0].id) {",
+              "        pm.environment.set(\"postId\", posts[0].id);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userA_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/community/api/v2/community/posts/recent",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "community",
+            "api",
+            "v2",
+            "community",
+            "posts",
+            "recent"
+          ]
+        }
       },
       "response": []
     }
